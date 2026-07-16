@@ -1,0 +1,53 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+// Server only
+const name = "Oskar Luis Cabrera Chavero";
+const currentTime = new Date().toLocaleTimeString();
+---
+
+<MainLayout title="Home Page">
+  <section class="hero stack">
+    <p class="eyebrow">Primeros pasos con Astro</p>
+    <h1>{name}</h1>
+    <p class="lead">
+      Esta es una base visual más limpia para que tus páginas se sientan más
+      cuidadas mientras practicas la estructura de Astro.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button" href="/about">Ver About</a>
+    </div>
+  </section>
+
+  <section class="grid two-up spaced" aria-label="Status panels">
+    <article class="card stack">
+      <p class="eyebrow">Estado</p>
+      <h2>Momento actual</h2>
+      <p class="muted">Este valor se renderiza en el servidor.</p>
+      <p class="time-pill">
+        Hora del servidor: <span class="time-value">{currentTime}</span>
+      </p>
+    </article>
+
+    <article class="card stack">
+      <p class="eyebrow">Cliente</p>
+      <h2>Hora real</h2>
+      <p class="muted">
+        Este texto se actualiza en el navegador después de cargar la página.
+      </p>
+      <p id="current-time" class="time-pill">
+        Momento actual real: cargando...
+      </p>
+    </article>
+  </section>
+
+  <script>
+    // Client Only
+    const currentTimeParagraph = document.querySelector(
+      "#current-time",
+    ) as HTMLParagraphElement;
+
+    currentTimeParagraph.innerText = `Momento actual real: ${new Date().toLocaleTimeString()}`;
+  </script>
+</MainLayout>

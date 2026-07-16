@@ -1,0 +1,23 @@
+---
+import CustomTitle from "../components/CustomTitle.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout title="About Page">
+  <section class="hero stack">
+    <p class="eyebrow">About</p>
+    <h1>Una página simple, pero mejor presentada</h1>
+    <p class="lead">
+      Aquí puedes probar componentes, contenido estático y estilos compartidos
+      sin salirte de una estructura fácil de entender.
+    </p>
+  </section>
+
+  <section class="panel stack spaced">
+    <CustomTitle title="This is a custom title" />
+    <p class="muted">
+      El componente reutilizable sigue funcionando, pero ahora vive dentro de
+      una tarjeta con mejor presencia visual.
+    </p>
+  </section>
+</MainLayout>
